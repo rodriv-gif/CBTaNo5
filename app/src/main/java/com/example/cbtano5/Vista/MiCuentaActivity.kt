@@ -175,6 +175,9 @@ class MiCuentaActivity : AppCompatActivity() {
         // 4. Cerrar sesión
         btnCerrarSesion.setOnClickListener {
 
+            // borra la sesion guardada para que pida iniciar sesion otra vez
+            getSharedPreferences("sesion", MODE_PRIVATE).edit().clear().apply()
+
             val intentLogin = Intent(this, MainActivity::class.java)
 
             intentLogin.flags = Intent.FLAG_ACTIVITY_NEW_TASK or

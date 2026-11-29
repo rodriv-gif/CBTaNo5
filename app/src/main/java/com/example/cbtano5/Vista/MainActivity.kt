@@ -51,6 +51,9 @@ class MainActivity : AppCompatActivity() {
         btnIngresar.setOnClickListener { ejecutarIniciarSesion() }
         ivVerContrasenia.setOnClickListener { cambiarVisibilidadContrasenia() }
         txtOlvidaste.setOnClickListener { abrirRecuperarContrasenia() }
+
+        // si ya hay una sesion guardada, entra directo a Inicio
+        presentador.revisarSesion()
     }
     fun ejecutarIniciarSesion() {
         presentador.iniciarSesion(
@@ -74,11 +77,28 @@ class MainActivity : AppCompatActivity() {
     }
     // abre la pantalla de Inicio y le manda el id del usuario
     fun abrirInicio(id: Int, tipo: String) {
+        guardarSesion(id, tipo)
         val intent = Intent(this, InicioActivity::class.java)
         intent.putExtra("id", id)
         intent.putExtra("tipo", tipo)   //alumno o trabajador
         startActivity(intent)
         finish()   // cierra el login para que no se pueda regresar con el botón atrás
+    }
+
+    // guarda el id y el tipo para recordar la sesion aunque se cierre la app
+    fun guardarSesion(id: Int, tipo: String) {
+        val sesion = getSharedPreferences("sesion", MODE_PRIVATE)
+        sesion.edit().putInt("id", id).putString("tipo", tipo).apply()
+    }
+
+    // regresa el id guardado (0 si no hay sesion)
+    fun leerIdGuardado(): Int {
+        return getSharedPreferences("sesion", MODE_PRIVATE).getInt("id", 0)
+    }
+
+    // regresa el tipo guardado (alumno o trabajador)
+    fun leerTipoGuardado(): String {
+        return getSharedPreferences("sesion", MODE_PRIVATE).getString("tipo", "") ?: ""
     }
 
     //lo llama el presentador cuando algo falla, muestra el mensaje en pantalla

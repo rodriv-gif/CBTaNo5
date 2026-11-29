@@ -10,6 +10,14 @@ import retrofit2.HttpException
 class clsLoginPresenter(val vista: MainActivity) {
     private val modelo = clsModeloLogin()
 
+    // si ya hay una sesion guardada, entra directo a Inicio
+    fun revisarSesion() {
+        val id = vista.leerIdGuardado()
+        if (id != 0) {
+            vista.abrirInicio(id, vista.leerTipoGuardado())
+        }
+    }
+
     fun iniciarSesion(numeroControl: String, contrasenia: String) {
         if (numeroControl.isEmpty() || contrasenia.isEmpty()) {
             vista.mostrarError("Ingresa tu número de control y contraseña")
